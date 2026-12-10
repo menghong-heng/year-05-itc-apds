@@ -43,7 +43,7 @@ cumulative steps, but the latest notebook contains only the 900 Stage 3 steps.
 ## Repository structure
 
 ```text
-tp4/
+TP04/
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
@@ -225,7 +225,7 @@ Tesla T4. Colab and Kaggle images already provide a compatible PyTorch build.
 
 ```bash
 git clone <your-repository-url>
-cd tp4
+cd TP04
 
 python -m venv .venv
 # Linux/macOS
@@ -281,42 +281,47 @@ The released final checkpoint is the Stage 3 output at 1,500 cumulative steps.
 
 ### Inference
 
-1. Place the final checkpoint at `checkpoints/khmer_sparktts_step1500/`
-   (see [`checkpoints/README.md`](checkpoints/README.md)).
-2. Or upload it to Hugging Face and set `hf_repo_id` in
-   `configs/inference.yaml`.
+1. Either place the final checkpoint at `checkpoints/khmer_sparktts_step1500/`
+   (see [`checkpoints/README.md`](checkpoints/README.md)), or use the published
+   Hub repository `menghongg/khmer-sparktts-0.5b`.
+2. `configs/inference.yaml` already points at both options; the local directory
+   takes priority when it exists.
 3. Run `notebooks/02_inference_khmer_sparktts.ipynb`.
 
 Generated files are written to `samples/generated/`, which is excluded from Git.
 
 ## Model weights
 
-The final checkpoint is **not committed** to GitHub:
+The final checkpoint is **not committed** to GitHub. It is hosted on Hugging
+Face:
+
+**https://huggingface.co/menghongg/khmer-sparktts-0.5b**
 
 | Item | Value |
 |---|---|
-| Location | `checkpoints/khmer_sparktts_step1500/` (local, ignored) |
+| Hugging Face repository | `menghongg/khmer-sparktts-0.5b` (public) |
+| Local copy | `checkpoints/khmer_sparktts_step1500/` (ignored) |
 | Weights | `model.safetensors`, 2,026,568,872 bytes |
 | SHA-256 | `7493E587CA236FBFF6B472EA3CB5D74CE458ACABB33909C1541F14F89DD8C34B` |
 | Parameters | 506,634,112 |
 | Precision | float32 |
 
-Upload instructions:
-
-```bash
-huggingface-cli login
-huggingface-cli upload YOUR_HF_USERNAME/khmer-sparktts-0.5b \
-    checkpoints/khmer_sparktts_step1500 . --repo-type model
-```
-
-Then replace the placeholder in `configs/inference.yaml`:
+Only the fine-tuned LLM and tokenizer are hosted there. BiCodec and Wav2Vec2 are
+downloaded from the unchanged base Spark-TTS release. `configs/inference.yaml`
+points at the Hub repository by default:
 
 ```yaml
-hf_repo_id: "YOUR_HF_USERNAME/khmer-sparktts-0.5b"
+model_dir: "checkpoints/khmer_sparktts_step1500"
+hf_repo_id: "menghongg/khmer-sparktts-0.5b"
 ```
 
-The repository does not invent a Hugging Face URL: the placeholder fails loudly
-until it is replaced.
+To republish or update the checkpoint:
+
+```bash
+hf auth login
+hf upload menghongg/khmer-sparktts-0.5b \
+    checkpoints/khmer_sparktts_step1500 . --repo-type model
+```
 
 ## Reproducibility
 
@@ -367,10 +372,12 @@ The original Stage 3 notebook is the authoritative executed record.
 
 - Wang et al., *Spark-TTS: An Efficient LLM-Based Text-to-Speech Model with
   Single-Stream Decoupled Speech Tokens*, arXiv:2503.01710, 2025.
-- [SparkAudio/Spark-TTS](https://github.com/SparkAudio/Spark-TTS) — code and
-  model (Apache-2.0).
+- [SparkAudio/Spark-TTS](https://github.com/SparkAudio/Spark-TTS) — code
+  (Apache-2.0).
 - [SparkAudio/Spark-TTS-0.5B](https://huggingface.co/SparkAudio/Spark-TTS-0.5B)
-  and the Unsloth mirror used for training.
+  — model weights (CC BY-NC-SA 4.0) — and the Unsloth mirror used for training.
+- [menghongg/khmer-sparktts-0.5b](https://huggingface.co/menghongg/khmer-sparktts-0.5b)
+  — this project's fine-tuned checkpoint.
 - [Unsloth Spark-TTS notebook](https://github.com/unslothai/notebooks/blob/main/nb/Spark_TTS_(0_5B).ipynb)
   and Etherl's original notebook, which provided the fine-tuning scaffold.
 - Sodimana et al., *A Step-by-Step Process for Building TTS Voices Using Open
@@ -398,7 +405,12 @@ The original Stage 3 notebook is the authoritative executed record.
 ## License
 
 No license is declared for this coursework repository. Upstream components keep
-their original licenses: Spark-TTS code/model (Apache-2.0) and the OpenSLR Khmer
-dataset (CC BY-SA 4.0). The fine-tuned checkpoint inherits the upstream model's
-usage restrictions. Do not use it for unauthorized voice cloning or
-impersonation.
+their original licenses:
+
+- Spark-TTS **code**: Apache-2.0.
+- Spark-TTS 0.5B **model weights**: CC BY-NC-SA 4.0 (non-commercial,
+  share-alike). The fine-tuned checkpoint inherits these terms, so it may not be
+  used commercially.
+- OpenSLR Khmer dataset: CC BY-SA 4.0.
+
+Do not use the model for unauthorized voice cloning or impersonation.

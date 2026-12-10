@@ -63,27 +63,32 @@ codec_model: "unsloth/Spark-TTS-0.5B"
 
 ## Hosting on Hugging Face
 
-1. Create a model repository (for example
-   `YOUR_HF_USERNAME/khmer-sparktts-0.5b`).
-2. Upload only the checkpoint directory contents:
+The checkpoint is published at:
 
-   ```bash
-   huggingface-cli login
-   huggingface-cli upload YOUR_HF_USERNAME/khmer-sparktts-0.5b \
-       checkpoints/khmer_sparktts_step1500 . --repo-type model
-   ```
+**https://huggingface.co/menghongg/khmer-sparktts-0.5b**
 
-3. Replace the placeholder in `configs/inference.yaml`:
+`configs/inference.yaml` already uses this repository as the fallback:
 
-   ```yaml
-   model_dir: "YOUR_HF_USERNAME/khmer-sparktts-0.5b"
-   ```
+```yaml
+model_dir: "checkpoints/khmer_sparktts_step1500"
+hf_repo_id: "menghongg/khmer-sparktts-0.5b"
+```
 
-   The inference loader will download the repository automatically.
+The inference loader downloads the Hub repository when the local directory is
+absent.
+
+To republish or update it:
+
+```bash
+hf auth login
+hf upload menghongg/khmer-sparktts-0.5b \
+    checkpoints/khmer_sparktts_step1500 . --repo-type model
+```
 
 Do not upload the base Spark-TTS files (BiCodec, Wav2Vec2) to the same
 repository unless their licenses allow redistribution; the notebook downloads
-the base release from its original source.
+the base release from its original source. The base weights are CC BY-NC-SA 4.0,
+so the published checkpoint is non-commercial.
 
 ## Integrity policy
 

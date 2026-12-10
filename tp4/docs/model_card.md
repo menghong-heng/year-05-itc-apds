@@ -11,7 +11,8 @@
 | Checkpoint | Stage 3 final, 1,500 cumulative training steps |
 | Precision | float32 weights |
 | Sample rate | 16 kHz output |
-| License | Follow the upstream Spark-TTS, Unsloth, and OpenSLR dataset licenses |
+| License | CC BY-NC-SA 4.0 (inherited from the base model weights); Spark-TTS code is Apache-2.0; data is CC BY-SA 4.0 |
+| Hosted weights | https://huggingface.co/menghongg/khmer-sparktts-0.5b |
 | Contact | Repository owner (see GitHub profile) |
 
 ## Intended use

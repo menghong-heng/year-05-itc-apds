@@ -4,9 +4,9 @@
 # The folder is intentionally excluded from Git by .gitignore.
 model_dir: "checkpoints/khmer_sparktts_step1500"
 
-# Placeholder for the Hugging Face model repository. Replace this value after
-# uploading the checkpoint (see README, "Hosting the final model").
-hf_repo_id: "YOUR_HF_USERNAME/khmer-sparktts-0.5b"
+# Published Hugging Face repository for the fine-tuned LLM. Used when the local
+# model_dir above does not exist.
+hf_repo_id: "menghongg/khmer-sparktts-0.5b"
 
 # Unchanged Spark-TTS 0.5B checkpoint that provides BiCodec and Wav2Vec2.
 codec_model: "unsloth/Spark-TTS-0.5B"
