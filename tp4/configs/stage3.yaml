@@ -1,0 +1,60 @@
+# Stage 3 — final Khmer adaptation
+# Platform: Kaggle (NVIDIA Tesla T4)
+#
+# Verified in the original Stage 3 notebook and in the saved training_args.bin:
+# 900 additional steps at 5e-5, warmup 20, eval every 50 steps, save every 100
+# steps, effective batch size 8, float32 full fine-tuning, seed 3407.
+
+stage: 3
+description: "Final low-learning-rate fine-tuning stage"
+platform: "Kaggle (NVIDIA Tesla T4)"
+base_model: "unsloth/Spark-TTS-0.5B"
+init_from: "outputs/stage2/final"
+
+output_dir: "outputs/stage3"
+
+data:
+  dataset_id: "djsamseng/openslr-khmer-tts-asr"
+  split: "train"
+  tokenized_dir: "data/tokenized_khmer"
+  eval_fraction: 0.1
+  split_seed: 3407
+
+training:
+  max_steps: 900
+  learning_rate: 5.0e-5
+  warmup_steps: 20
+  lr_scheduler_type: "linear"
+
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 4
+
+  optim: "adamw_8bit"
+  weight_decay: 0.001
+  fp16: false
+  bf16: false
+
+  logging_strategy: "steps"
+  logging_steps: 1
+  eval_strategy: "steps"
+  eval_steps: 50
+  save_strategy: "steps"
+  save_steps: 100
+  save_total_limit: 2
+
+  max_length: 2048
+  dataset_text_field: "text"
+  packing: false
+  gradient_checkpointing: true
+  seed: 3407
+  report_to: "none"
+  run_name: "sparktts-khmer-full-v3"
+  remove_unused_columns: false
+
+provenance:
+  max_steps: "verified"
+  learning_rate: "verified"
+  warmup_steps: "verified"
+  eval_and_save_intervals: "verified"
+  trainer_defaults: "verified from the original Stage 3 notebook"

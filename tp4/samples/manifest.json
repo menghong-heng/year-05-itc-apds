@@ -1,0 +1,90 @@
+[
+  {
+    "file": "01_controllable_short.wav",
+    "source": "TTS generation (Stage 3 final model)",
+    "split": "custom",
+    "text_khmer": "ថ្ងៃនេះ អ្នក ចង់ ទៅ ញ៉ាំ អី ជាមួយ ខ្ញុំ",
+    "duration_seconds": 2.81,
+    "sample_rate_hz": 16000,
+    "generation_settings": "temperature=0.7, top_k=50, top_p=0.95",
+    "notebook_cell": 18,
+    "note": ""
+  },
+  {
+    "file": "02_training_sample_1.wav",
+    "source": "TTS generation (Stage 3 final model)",
+    "split": "training",
+    "text_khmer": "ឆាយ ហុង ជា ហាង លក់ កុំព្យូទ័រ ដ៏ ធំ មួយ នៅ កម្ពុជា",
+    "duration_seconds": 5.1,
+    "sample_rate_hz": 16000,
+    "generation_settings": "temperature=0.7, top_k=1, top_p=1.0, max_new_audio_tokens=1000",
+    "notebook_cell": 19,
+    "note": ""
+  },
+  {
+    "file": "03_training_sample_2.wav",
+    "source": "TTS generation (Stage 3 final model)",
+    "split": "training",
+    "text_khmer": "ខូហ្វីន មាន ឆ្កែ មួយ និង ឆ្មារ ពីរ ក្បាល",
+    "duration_seconds": 3.86,
+    "sample_rate_hz": 16000,
+    "generation_settings": "temperature=0.7, top_k=1, top_p=1.0, max_new_audio_tokens=1000",
+    "notebook_cell": 19,
+    "note": ""
+  },
+  {
+    "file": "04_training_sample_3.wav",
+    "source": "TTS generation (Stage 3 final model)",
+    "split": "training",
+    "text_khmer": "ការ គ្រប់គ្រង សាច់ប្រាក់ ងាយស្រួល",
+    "duration_seconds": 20.0,
+    "sample_rate_hz": 16000,
+    "generation_settings": "temperature=0.7, top_k=1, top_p=1.0, max_new_audio_tokens=1000",
+    "notebook_cell": 19,
+    "note": "Generation reached the configured audio-token limit (20.00 s)."
+  },
+  {
+    "file": "05_validation_sample_1.wav",
+    "source": "TTS generation (Stage 3 final model)",
+    "split": "validation",
+    "text_khmer": "ខ្ញុំ បាទ មាន ផ្ទះ នៅ ក្នុង បុរី ប៉េងហួត ជា ច្រើន ខ្នង សំរាប់ លក់",
+    "duration_seconds": 5.28,
+    "sample_rate_hz": 16000,
+    "generation_settings": "temperature=0.7, top_k=1, top_p=1.0, max_new_audio_tokens=1000",
+    "notebook_cell": 19,
+    "note": ""
+  },
+  {
+    "file": "06_validation_sample_2.wav",
+    "source": "TTS generation (Stage 3 final model)",
+    "split": "validation",
+    "text_khmer": "អណ្តាត ម្តាយ ក្មេក ច្រៀង ដោយ ម៉េង កែវពេជ្រចិន្តា",
+    "duration_seconds": 3.86,
+    "sample_rate_hz": 16000,
+    "generation_settings": "temperature=0.7, top_k=1, top_p=1.0, max_new_audio_tokens=1000",
+    "notebook_cell": 19,
+    "note": ""
+  },
+  {
+    "file": "07_validation_sample_3.wav",
+    "source": "TTS generation (Stage 3 final model)",
+    "split": "validation",
+    "text_khmer": "ប្រជា ជន នៅ ឡូសអាន់ជើលែស មាន ភាព ស៊ីវិល័យ",
+    "duration_seconds": 3.46,
+    "sample_rate_hz": 16000,
+    "generation_settings": "temperature=0.7, top_k=1, top_p=1.0, max_new_audio_tokens=1000",
+    "notebook_cell": 19,
+    "note": ""
+  },
+  {
+    "file": "08_bicodec_reconstruction.wav",
+    "source": "BiCodec reconstruction (unchanged codec)",
+    "split": "validation",
+    "text_khmer": "ខ្ញុំ បាទ មាន ផ្ទះ នៅ ក្នុង បុរី ប៉េងហួត ជា ច្រើន ខ្នង សំរាប់ លក់",
+    "duration_seconds": 4.84,
+    "sample_rate_hz": 16000,
+    "generation_settings": "BiCodecTokenizer.detokenize on ground-truth tokens",
+    "notebook_cell": 20,
+    "note": ""
+  }
+]

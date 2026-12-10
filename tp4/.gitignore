@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Training outputs and intermediate stages
+outputs/
+runs/
+wandb/
+lightning_logs/
+
+# Downloaded sources and base models
+third_party/
+models/
+
+# Model weights and checkpoints (host these on Hugging Face, not GitHub)
+checkpoints/*
+!checkpoints/README.md
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.zip
+*.tar
+*.tar.gz
+
+# Cached and generated datasets/audio
+data/
+samples/generated/
+*.tmp
+
+# Local configuration and secrets
+.env
+.env.*
+secrets/
+kaggle.json
+*.pem
+*.key
+
+# Logs
+*.log
+logs/*.csv
+logs/*.json
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

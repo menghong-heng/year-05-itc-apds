@@ -1,0 +1,4 @@
+stage,platform,additional_steps,cumulative_steps,learning_rate,warmup_steps,effective_batch_size,final_train_loss,train_runtime_seconds,train_runtime_hms,epochs,metrics_status,source
+1,Google Colab (Tesla T4),200,200,0.0002,,8,,,,,not preserved,"Original experiment record; final aggregated metrics were not preserved"
+2,Kaggle (Tesla T4),400,600,0.0001,,8,,,,,not preserved,"Original experiment record; final aggregated metrics were not preserved"
+3,Kaggle (Tesla T4),900,1500,0.00005,20,8,3.9949,4758.39,1:19:18.39,2.7523,verified,"Stage 3 notebook output (trainer.log_metrics) and saved training_args.bin"

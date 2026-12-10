@@ -1,0 +1,35 @@
+# Khmer Spark-TTS — Python dependencies
+#
+# PyTorch and torchaudio are intentionally NOT pinned here: install the CUDA
+# build that matches your GPU runtime first (Colab/Kaggle images already ship a
+# compatible pair), then install this file. See README "Installation".
+#
+# Reference environment: Python 3.13, PyTorch 2.11.0+cu130, CUDA 13.0,
+# NVIDIA Tesla T4 (16 GB).
+
+# Training stack (versions recorded in the original Stage 3 run)
+unsloth==2026.11.9
+unsloth-zoo==2026.11.9
+transformers==4.57.6
+trl==0.22.2
+datasets==4.3.0
+tokenizers==0.22.2
+accelerate>=1.15.0
+peft>=0.18.0
+torchao>=0.16.0
+bitsandbytes>=0.45.5,!=0.46.0,!=0.48.0
+huggingface_hub>=0.34.0,<1.0
+safetensors>=0.4.3
+
+# Spark-TTS runtime and audio I/O
+omegaconf>=2.4.0
+einx>=0.4.3
+einops>=0.8.2
+soundfile>=0.14.0
+soxr>=1.1.0
+numpy>=2.0,<3
+
+# Configuration and notebooks
+PyYAML>=6.0
+jupyterlab>=4.0
+ipykernel>=6.0

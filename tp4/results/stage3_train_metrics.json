@@ -1,0 +1,37 @@
+{
+  "stage": 3,
+  "stage_name": "Final low-learning-rate fine-tuning stage",
+  "platform": "Kaggle (NVIDIA Tesla T4)",
+  "additional_steps": 900,
+  "cumulative_steps": 1500,
+  "learning_rate": 5e-05,
+  "warmup_steps": 20,
+  "effective_batch_size": 8,
+  "metrics": {
+    "epoch": 2.7523,
+    "total_flos": "5687200GF",
+    "train_loss": 3.9949,
+    "train_runtime": "1:19:18.39",
+    "train_runtime_seconds": 4758.39,
+    "train_samples_per_second": 1.513,
+    "train_steps_per_second": 0.189
+  },
+  "runtime_environment": {
+    "gpu": "Tesla T4",
+    "gpu_memory_gb": 14.562,
+    "max_memory_reserved_gb": 13.975,
+    "precision": "float32",
+    "trainable_parameters": 506634112,
+    "total_parameters": 506634112
+  },
+  "provenance": {
+    "source": "Original Stage 3 notebook (spark-tts.ipynb), cell 13 output",
+    "extraction_date": "2026-12-10",
+    "notes": [
+      "train_loss is the final aggregated training loss reported by trainer.log_metrics.",
+      "Per-step losses were not preserved, so no loss curve can be reconstructed.",
+      "No evaluation loss or objective TTS metric was logged in the surviving output.",
+      "The saved training_args.bin confirms the learning rate, step count, warmup, evaluation interval, save interval, optimizer, and seed."
+    ]
+  }
+}
